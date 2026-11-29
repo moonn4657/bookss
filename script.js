@@ -15,7 +15,7 @@ const items = [
     image: "era uma vez um coração partido.jfif",
     description: "Fiquei com muita vontade de ler esse porque estava bem no hype na época, lembro que o primeiro eu que comprei e depois os outros 2 (é uma trilogia) eu recebi de presente de aniversário da minha tia... Eu achei essa trilogia simplesmente perfeita, nunca imaginei que leria um livro desse nível, eu me arrepiava, chorava, ficava chocada fazendo caras e bocas no meio da rua (todos deviam me achar doida KKKKK) e por aí foi. Foi um livro que eu simplesmente AMEI e super recomendo. Vale o hype! KKKKKKKKKKKKKK \n\n A protagonista é Evangeline Raposa, uma garota que acredita profundamente no amor verdadeiro e nos finais felizes. Quando descobre que o homem que ama vai se casar com outra pessoa, ela fica desesperada e faz um acordo com Jacks, o misterioso Príncipe de Copas. O preço? Três beijos, no momento e no lugar que ele escolher. Só que Jacks não é exatamente um príncipe encantado... Ele é perigoso, misterioso e tem seus próprios planos."
   },
-  ...Array.from({ length: 09 }, () => ({
+  ...Array.from({ length: 9 }, () => ({
     title: "seu texto aqui",
     image: "",
     description: "Escreva aqui o conteúdo exclusivo desta imagem."
@@ -294,7 +294,6 @@ async function searchBooks(query) {
   }
 
   searchResultsPanel.hidden = false;
-
   bookResults.innerHTML = "";
   apiMessage.textContent = "Procurando livros... ♡";
 
@@ -323,7 +322,6 @@ async function searchBooks(query) {
     if (!data.items || data.items.length === 0) {
       apiMessage.textContent =
         "Nenhum livro encontrado. Tente outra pesquisa ♡";
-
       return;
     }
 
@@ -375,6 +373,11 @@ async function searchBooks(query) {
 // ABRIR LIVRO DA COLEÇÃO
 
 function openDetails(index, card) {
+  if (lastCard === card && !detailPanel.hidden) {
+    hideDetails();
+    return;
+  }
+
   const item = items[index];
 
   gallery.querySelectorAll(".image-card").forEach(c => {
@@ -382,7 +385,6 @@ function openDetails(index, card) {
   });
 
   card.classList.add("is-open");
-
   lastCard = card;
 
   const separator = item.title.lastIndexOf(" - ");
@@ -446,8 +448,8 @@ function openExternalBook(info) {
   if (imageUrl) {
     detailImage.src = imageUrl.replace("http:", "https:");
     detailImage.alt = info.title || "Capa do livro";
-
     detailImage.classList.add("visible");
+
     detailPlaceholder.hidden = true;
 
   } else {
@@ -458,7 +460,6 @@ function openExternalBook(info) {
   }
 
   rightColumn.appendChild(detailPanel);
-
   detailPanel.hidden = false;
 }
 
@@ -542,7 +543,6 @@ function matchBluePanelToGallery() {
 // INICIALIZAÇÃO
 
 renderGallery();
-
 matchBluePanelToGallery();
 
 window.addEventListener("resize", matchBluePanelToGallery);
