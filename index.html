@@ -3,17 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lunora | A world made of stories</title>
-  <meta name="description" content="Descobrir livros, compartilhar resenhas e conectar com outros leitores... Tudo isso aqui! Bem-Vindo ao Lunora!">
+  <title>meu site de books</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="site">
 
-  <div class="top-layout">
+  <div class="top-layout menu-closed" id="topLayout">
 
-    <aside class="sidebar">
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="sidebar"
+    >☰</button>
+
+    <aside class="sidebar" id="sidebar">
+
       <label class="search-box">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input
@@ -25,63 +34,116 @@
       </label>
 
       <div class="sidebar-space" aria-hidden="true"></div>
+
     </aside>
 
     <main class="right-column">
 
       <section class="gallery-panel" id="galleryPanel">
+
         <h1 class="gallery-title">Meus favoritos! ♡</h1>
-        <p>Quando você abrir um livro, desça um pouco a página para ver sobre ele! As informações ficam mais a baixo!!</p>
+
+        <p>
+          Quando você abrir um livro, poderá ver suas informações
+          aqui mesmo, ao lado da capa! ♡
+        </p>
 
         <div class="gallery" id="gallery"></div>
 
         <p class="empty-message" id="emptyMessage">
-          Nenhum livro encontrada na coleção.
+          Nenhum livro encontrado na coleção.
         </p>
+
       </section>
 
       <section class="search-results-panel" id="searchResultsPanel" hidden>
+
         <h2 class="gallery-title">Explore outros livros ♡</h2>
 
         <div class="book-results" id="bookResults"></div>
 
         <p id="apiMessage"></p>
+
       </section>
 
     </main>
+
   </div>
 
-  <section class="detail-panel" id="detailPanel" hidden aria-live="polite">
+  <section
+    class="detail-panel"
+    id="detailPanel"
+    hidden
+    aria-live="polite"
+  >
 
     <div class="detail-heading">
-      <h2 id="detailTitle"></h2>
+
+      <div>
+        <h2 id="detailTitle"></h2>
+        <p class="detail-author" id="detailAuthor"></p>
+      </div>
+
       <button class="close-detail" id="closeDetail" type="button">
         Fechar ×
       </button>
+
     </div>
 
     <div class="detail-content">
 
       <div class="detail-image-wrap">
+
         <img id="detailImage" alt="">
+
         <div class="detail-placeholder" id="detailPlaceholder">
           Capa não disponível.
         </div>
+
       </div>
 
       <p class="detail-description" id="detailDescription"></p>
 
     </div>
+
   </section>
 
   <section class="bottom-panel">
+
     <div class="star-divider" aria-hidden="true">
       ★ ★ ★ ★ ★ ★ ★ ★
     </div>
 
-    <h2>A little more about me... </h2>
+    <h2>A little more about me...</h2>
 
-    <p>Escreva aqui seu texto personalizado!</p>
+    <p>
+      Me chamem de Moonn! É meu apelido desde que me conheço por gente
+      KKKKKKKKKKK (Por isso também é parte do nome do site! Olha a URL!!)
+    </p>
+
+    <p>
+      Mas falando sério, eu amo ler livros, minha primeira coleção foi
+      "O Reino Secreto" que se você pesquisar aqui você vai ver toda a coleção!
+    </p>
+
+    <p>
+      Me recordo até hoje que comprei essa coleção pouco antes da pandemia,
+      quando eu tinha 9 anos... Época boa, viu? KKKKKKKKKK
+    </p>
+
+    <p>
+      Massss, eu amava ler livros de romance, hoje estou mais para livros
+      de comédia, assassinato, suspense... Mas é óbvio que eu ainda amo
+      os de romance KKKKKKK só não leio tanto quanto alguns anos atrás...
+    </p>
+
+    <p>
+      E olha, sendo sincera, tô aceitando recomendações, viu?
+      Mas não prometo que lerei todos... Até porque eu peguei um livro
+      do curso para ler e até hoje nao passei da página 22,
+      isso que o livro nem é grande, apenas é a falta de tempo mesmo...
+    </p>
+
   </section>
 
 </div>
