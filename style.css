@@ -25,6 +25,49 @@ body {
   margin:0 auto;
 }
 
+/* APRESENTAÇÃO INICIAL */
+
+.welcome-panel {
+  margin-bottom:20px;
+  padding:38px 45px;
+  text-align:center;
+  background:var(--yellow);
+  color:var(--ink);
+  border-radius:23px;
+  border:1px solid var(--caption);
+}
+
+.welcome-subtitle {
+  display:block;
+  margin-bottom:14px;
+  color:var(--rose);
+  font-family:Arial,sans-serif;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+
+.welcome-panel h1 {
+  margin:0 0 20px;
+  font-size:clamp(27px,4vw,40px);
+  font-weight:normal;
+}
+
+.welcome-panel p {
+  max-width:750px;
+  margin:0 auto 13px;
+  font-size:16px;
+  line-height:1.8;
+}
+
+.welcome-footer {
+  display:block;
+  margin-top:22px;
+  color:var(--rose);
+  font-size:14px;
+  font-style:italic;
+}
+
 /* LAYOUT PRINCIPAL */
 
 .top-layout {
@@ -470,6 +513,19 @@ body {
 
   body {
     padding:15px;
+  }
+
+  .welcome-panel {
+    padding:27px 19px;
+  }
+
+  .welcome-panel p {
+    font-size:14px;
+  }
+
+  .welcome-subtitle {
+    font-size:9px;
+    letter-spacing:3px;
   }
 
   .top-layout,
