@@ -30,10 +30,15 @@
       <source src="YTDown.com_YouTube_Media_lX28t4QeQuI_See-You-Again-by-Tyler-The-Creator-but-it-will-change-your-life_009_vbr.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- Botão flutuante para controlar a música -->
-    <button type="button" id="musicToggle" class="music-toggle" aria-label="Tocar música de fundo" title="Música de fundo">
-      ♪
-    </button>
+    <div class="music-player" id="musicPlayer">
+  <button type="button" class="music-toggle" id="musicToggle" aria-label="Tocar música de fundo">♪</button>
+  </div>
+  
+  <div class="music-controls">
+    <button type="button" class="music-restart" id="musicRestart" title="Voltar ao início" aria-label="Voltar ao início">↺</button>
+    <input type="range" id="musicSeek" value="0" min="0" max="100" aria-label="Tempo da música">
+    <span class="music-time" id="musicTime">0:00</span>
+  </div>
 
     <div class="top-layout menu-closed" id="topLayout">
       <button
@@ -148,4 +153,3 @@
 </body>
 
 </html>
-
