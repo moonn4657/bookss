@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>meu site de books</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="site">
+
+  <div class="top-layout">
+
+    <aside class="sidebar">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Pesquisar livros..."
+          aria-label="Pesquisar livros"
+        >
+      </label>
+
+      <div class="sidebar-space" aria-hidden="true"></div>
+    </aside>
+
+    <main class="right-column">
+
+      <section class="gallery-panel" id="galleryPanel">
+        <h1 class="gallery-title">Meus favoritos! ♡</h1>
+        <p>Quando você abrir um livro, desça um pouco a página para ver sobre ele! As informações ficam mais a baixo!!</p>
+
+        <div class="gallery" id="gallery"></div>
+
+        <p class="empty-message" id="emptyMessage">
+          Nenhum livro encontrada na coleção.
+        </p>
+      </section>
+
+      <section class="search-results-panel" id="searchResultsPanel" hidden>
+        <h2 class="gallery-title">Explore outros livros ♡</h2>
+
+        <div class="book-results" id="bookResults"></div>
+
+        <p id="apiMessage"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <section class="detail-panel" id="detailPanel" hidden aria-live="polite">
+
+    <div class="detail-heading">
+      <h2 id="detailTitle"></h2>
+      <button class="close-detail" id="closeDetail" type="button">
+        Fechar ×
+      </button>
+    </div>
+
+    <div class="detail-content">
+
+      <div class="detail-image-wrap">
+        <img id="detailImage" alt="">
+        <div class="detail-placeholder" id="detailPlaceholder">
+          Capa não disponível.
+        </div>
+      </div>
+
+      <p class="detail-description" id="detailDescription"></p>
+
+    </div>
+  </section>
+
+  <section class="bottom-panel">
+    <div class="star-divider" aria-hidden="true">
+      ★ ★ ★ ★ ★ ★ ★ ★
+    </div>
+
+    <h2>A little more about me... </h2>
+
+    <p>Escreva aqui seu texto personalizado!</p>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
