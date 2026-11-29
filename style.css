@@ -673,3 +673,40 @@ body {
     font-size:22px;
   }
 }
+
+/* BOTÃO DE MÚSICA */
+
+.music-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--caption);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 22px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(73, 52, 58, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-toggle:hover {
+  background: var(--caption);
+  transform: scale(1.08);
+}
+
+.music-toggle.playing {
+  background: var(--sage);
+  border-color: var(--ink);
+  animation: pulseMusic 2s infinite;
+}
+
+@keyframes pulseMusic {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
