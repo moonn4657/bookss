@@ -2,21 +2,25 @@
 const items = [
   {
     title: "A Hipótese do Amor - Ali Hazelwood",
+    theme: ["Romance", "Comédia"],
     image: "A Hipótese do Amor.jfif",
     description: "Esse foi o primeiro livro da Ali Hazelwood que eu comprei e li!! Confesso que já estava querendo ler um livro dela havia meses e ver esse livro na minha estante com certeza foi gratificante. Lembro que eu surtei quando vi esse livro e, quando comecei a ler foi ainda pior. Eu finalmente pude entender o motivo das pessoas falarem que ela é uma ótima escritora! É um dos livro de enemies to lovers mais perfeito que já li! E para aqueles(as) que não gostam de livro que tem cenas hot... Não recomendo! KKKKKKKKKKK Mas é um livro perfeito, eu amo ele! SUPER RECOMENDO para quem vai ler Ali Hazelwood pela primeira vez, assim como eu.\n\nO livro conta a história de Olive Smith, uma estudante de doutorado que não acredita muito no amor. Para convencer sua melhor amiga de que está seguindo em frente, Olive acaba beijando Adam Carlsen, um professor conhecido por ser sério, arrogante e bastante temido na universidade. Os dois começam um relacionamento de mentira, mas, como acontece nos melhores romances, os sentimentos começam a ficar reais."
   },
   {
     title: "Uma Princesa em Tóquio - Emiko Jean",
+    theme: ["Auto-descoberta", "Romance"],
     image: "aprincessintoquio.jfif",
     description: "Confesso que esse eu me identifico levemente... Caso você não tenha lido, um pouco mais pra baixo mostra um pouco sobre mim e eu sou descendente de japonês, nasci lá, mas moro no Brasil desde os 2, fazendo com que eu não saiba nada de japonês e enfim. Eu tinha pego o livro mais pela capa e título na época sem saber que eu iria gostar tanto dele e não foi só por me identificar mas porque o livro em si é ma-ra-vi-lho-so. É um romance perfeito, eu simplesmente não tenho palavras para esse livro. Mas eu recomendo demais, tanto que um amigo meu já leu ele comigo uma vez e amou. É até impressionante porque eu marco e escrevo nos meus livros e o tanto que eu marquei esse, é brincadeira, viu, porque pouco não foi KKKKKKKKKKK \n\n A história acompanha Izumi Tanaka, uma jovem criada no norte da Califórnia que descobre ser filha do príncipe herdeiro do Japão e viaja para Tóquio para conhecer o pai e a família imperial."
   },
   {
     title: "Era Uma Vez Um Coração Partido - Stephanie Garber",
+    theme: ["Suspense", "Romance", "Fantasia"],
     image: "era uma vez um coração partido.jfif",
     description: "Fiquei com muita vontade de ler esse porque estava bem no hype na época, lembro que o primeiro eu que comprei e depois os outros 2 (é uma trilogia) eu recebi de presente de aniversário da minha tia... Eu achei essa trilogia simplesmente perfeita, nunca imaginei que leria um livro desse nível, eu me arrepiava, chorava, ficava chocada fazendo caras e bocas no meio da rua (todos deviam me achar doida KKKKK) e por aí foi. Foi um livro que eu simplesmente AMEI e super recomendo. Vale o hype! KKKKKKKKKKKKKK \n\n A protagonista é Evangeline Raposa, uma garota que acredita profundamente no amor verdadeiro e nos finais felizes. Quando descobre que o homem que ama vai se casar com outra pessoa, ela fica desesperada e faz um acordo com Jacks, o misterioso Príncipe de Copas. O preço? Três beijos, no momento e no lugar que ele escolher. Só que Jacks não é exatamente um príncipe encantado... Ele é perigoso, misterioso e tem seus próprios planos."
   },
   ...Array.from({ length: 9 }, () => ({
     title: "seu texto aqui",
+    theme: [],
     image: "",
     description: "Escreva aqui o conteúdo exclusivo desta imagem."
   }))
@@ -50,6 +54,7 @@ const bottomPanel = document.querySelector(".bottom-panel");
 let lastCard = null;
 let searchTimeout;
 let searchController = null;
+let selectedTheme = "";
 
 // MENU FECHADO POR PADRÃO
 
@@ -240,7 +245,14 @@ function renderGallery(query = "") {
   let count = 0;
 
   items.forEach((item, index) => {
-    if (!item.title.toLocaleLowerCase("pt-BR").includes(term)) {
+    const matchesSearch = item.title
+      .toLocaleLowerCase("pt-BR")
+      .includes(term);
+
+    const matchesTheme =
+      !selectedTheme || item.theme.includes(selectedTheme);
+
+    if (!matchesSearch || !matchesTheme) {
       return;
     }
 
@@ -295,6 +307,7 @@ async function searchBooks(query) {
 
   searchResultsPanel.hidden = false;
   bookResults.innerHTML = "";
+
   apiMessage.textContent = "Procurando livros... ♡";
 
   if (searchController) {
@@ -322,6 +335,7 @@ async function searchBooks(query) {
     if (!data.items || data.items.length === 0) {
       apiMessage.textContent =
         "Nenhum livro encontrado. Tente outra pesquisa ♡";
+
       return;
     }
 
@@ -460,6 +474,7 @@ function openExternalBook(info) {
   }
 
   rightColumn.appendChild(detailPanel);
+
   detailPanel.hidden = false;
 }
 
@@ -540,9 +555,26 @@ function matchBluePanelToGallery() {
     Math.max(0, blueHeight) + "px";
 }
 
+// FILTRO POR TEMAS NA CAIXA AZUL
+
+const themeButtons = document.querySelectorAll(".theme-btn");
+
+themeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    themeButtons.forEach(b => b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    selectedTheme = btn.dataset.theme;
+
+    renderGallery(searchInput.value);
+  });
+});
+
 // INICIALIZAÇÃO
 
 renderGallery();
+
 matchBluePanelToGallery();
 
 window.addEventListener("resize", matchBluePanelToGallery);
