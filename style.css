@@ -243,6 +243,18 @@ body {
   object-fit:cover;
 }
 
+/* CAPA COMPLETA QUANDO O LIVRO ESTÁ ABERTO */
+
+.image-card.is-open .image-frame.has-image {
+  aspect-ratio:auto;
+  background:transparent;
+}
+
+.image-card.is-open .image-frame.has-image img {
+  height:auto;
+  object-fit:contain;
+}
+
 .caption {
   display:block;
   max-width:100%;
