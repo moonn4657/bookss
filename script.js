@@ -585,3 +585,45 @@ if ("ResizeObserver" in window) {
   );
 }
 
+// MÚSICA DE FUNDO
+
+const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+if (bgMusic && musicToggle) {
+  bgMusic.volume = 0.3; // Volume suave (30%)
+
+  function updateMusicButton(isPlaying) {
+    musicToggle.classList.toggle("playing", isPlaying);
+    musicToggle.textContent = isPlaying ? "♫" : "♪";
+    musicToggle.setAttribute(
+      "aria-label",
+      isPlaying ? "Pausar música de fundo" : "Tocar música de fundo"
+    );
+  }
+
+  // Clicar no botão toca ou pausa
+  musicToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (bgMusic.paused) {
+      bgMusic.play();
+      updateMusicButton(true);
+    } else {
+      bgMusic.pause();
+      updateMusicButton(false);
+    }
+  });
+
+  // Tenta iniciar no primeiro clique do usuário no site (contorna o bloqueio do navegador)
+  document.addEventListener(
+    "click",
+    () => {
+      if (bgMusic.paused) {
+        bgMusic.play()
+          .then(() => updateMusicButton(true))
+          .catch(() => {});
+      }
+    },
+    { once: true }
+  );
+}
