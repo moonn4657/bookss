@@ -1,1 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Moonn's Bookshelf</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="site">
+    <header class="welcome-panel">
+      <span class="welcome-subtitle">✧ ! WELCOME TO MY LITTLE WORLD ! ✧</span>
+
+      <h1>Moonn's Bookshelf</h1>
+
+      <p>
+        Um pequeno espaço dedicado às histórias que me encantam, aos personagens que me conquistam e aos livros que deixam um pedacinho de si comigo.
+      </p>
+
+      <p>
+        Aqui você encontrará minhas leituras favoritas, minhas opiniões, recomendações e um pouquinho do meu amor pelo universo literário.
+      </p>
+
+      <span class="welcome-footer">✧ read, feel and get lost in a story ✧</span>
+    </header>
+
+    <audio id="bgMusic" loop preload="auto">
+      <source src="YTDown.com_YouTube_Media_lX28t4QeQuI_See-You-Again-by-Tyler-The-Creator-but-it-will-change-your-life_009_vbr.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botão flutuante para controlar a música -->
+    <button type="button" id="musicToggle" class="music-toggle" aria-label="Tocar música de fundo" title="Música de fundo">
+      ♪
+    </button>
+
+    <div class="top-layout menu-closed" id="topLayout">
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="sidebarMenu"
+      >☰</button>
+
+      <aside class="sidebar" id="sidebarMenu">
+        <label class="search-box" for="searchInput">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Pesquisar" autocomplete="off">
+        </label>
+
+        <div class="sidebar-space">
+          <h2 class="sidebar-title">Temas</h2>
+          <div class="theme-list">
+            <button type="button" class="theme-btn active" data-theme="">Todos</button>
+            <button type="button" class="theme-btn" data-theme="Romance">Romance</button>
+            <button type="button" class="theme-btn" data-theme="Mistério">Dark Romance</button>            
+            <button type="button" class="theme-btn" data-theme="Autodescoberta">Autodescoberta</button>
+            <button type="button" class="theme-btn" data-theme="Fantasia">Fantasia</button>
+            <button type="button" class="theme-btn" data-theme="Suspense">Suspense</button>
+            <button type="button" class="theme-btn" data-theme="Comédia">Comédia</button>
+            <button type="button" class="theme-btn" data-theme="Mistério">Mistério</button>
+            <button type="button" class="theme-btn" data-theme="Ficção Científica">Ficção Científica</button>
+            <button type="button" class="theme-btn" data-theme="Terror">Terror</button>          
+            <button type="button" class="theme-btn" data-theme="Distopia">Distopia</button>          
+            <button type="button" class="theme-btn" data-theme="Aventura">Aventura</button>
+            <button type="button" class="theme-btn" data-theme="Ficção Histórica">Ficção Histórica</button>
+            <button type="button" class="theme-btn" data-theme="Biografia">Biografia</button>
+            <button type="button" class="theme-btn" data-theme="Autobiografia">Autobiografia</button>
+            <button type="button" class="theme-btn" data-theme="Desenvolvimento Pessoal">Desenvolvimento Pessoal</button>
+            <button type="button" class="theme-btn" data-theme="Autoajuda">Autoajuda</button>
+            <button type="button" class="theme-btn" data-theme="Ensaios e Crônicas">Ensaios e Crônicas</button>
+            <button type="button" class="theme-btn" data-theme="Opinião">Opinião</button>
+            <button type="button" class="theme-btn" data-theme="Técnico/Acadêmico">Técnico/Acadêmico</button>
+            <button type="button" class="theme-btn" data-theme="Espiritualidade/Religião">Espiritualidade/Religião</button>
+            <button type="button" class="theme-btn" data-theme="Identidade">Identidade</button>
+            <button type="button" class="theme-btn" data-theme="Amadurecimento">Amadurecimento</button>
+            <button type="button" class="theme-btn" data-theme="Família/Amizade">Família/Amizade</button>
+            <button type="button" class="theme-btn" data-theme="Sobrevivência">Sobrevivência</button>
+            <button type="button" class="theme-btn" data-theme="Sobrevivência e Superação">Sobrevivência e Superação</button>
+            <button type="button" class="theme-btn" data-theme="Sociedade">Sociedade</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="right-column">
+        <section class="gallery-panel" id="galleryPanel" aria-label="Coleção de livros">
+          <h1 class="gallery-title">Meus favoritos! ♡</h1>
+          <div class="gallery" id="gallery"></div>
+          <p class="empty-message" id="emptyMessage">Nenhum livro encontrado na coleção.</p>
+        </section>
+
+        <section class="search-results-panel" id="searchResultsPanel" hidden>
+          <h2 class="gallery-title">Explore outros livros ♡</h2>
+          <div class="book-results" id="bookResults"></div>
+          <p id="apiMessage"></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="detail-panel" id="detailPanel" hidden aria-live="polite">
+      <div class="detail-heading">
+        <div>
+          <h2 id="detailTitle"></h2>
+          <p class="detail-author" id="detailAuthor"></p>
+        </div>
+
+        <button class="close-detail" id="closeDetail" type="button">Fechar ×</button>
+      </div>
+
+      <div class="detail-content">
+        <div class="detail-image-wrap">
+          <img id="detailImage" src="" alt="">
+          <div class="detail-placeholder" id="detailPlaceholder" hidden>
+            Capa não disponível.
+          </div>
+        </div>
+
+        <p class="detail-description" id="detailDescription"></p>
+      </div>
+    </section>
+
+    <section class="bottom-panel">
+      <div class="star-divider">★ ★ ★ ★ ★ ★ ★ ★</div>
+      <h2>A little more about me...</h2>
+      <p>
+        Me chamem de Moonn! É meu apelido desde que me conheço por gente KKKKKKKKKKK (Por isso também é parte do nome do site! Olha a URL!!)
+      </p>
+      <p>
+        Mas falando sério, eu amo ler livros, minha primeira coleção foi "O Reino Secreto" que se você pesquisar aqui você vai ver toda a coleção!
+      </p>
+      <p>
+        Me recordo até hoje que comprei essa coleção pouco antes da pandemia, quando eu tinha 9 anos... Época boa, viu? KKKKKKKKKK
+      </p>
+      <p>
+        Massss, eu amava ler livros de romance, hoje estou mais para livros de comédia, assassinato, suspense... Mas é óbvio que eu ainda amo os de romance KKKKKKK só não leio tanto quanto alguns anos atrás...
+      </p>
+      <p>
+        E olha, sendo sincera, tô aceitando recomendações, viu? Mas não prometo que lerei todos... Até porque eu peguei um livro do curso para ler e até hoje nao passei da página 22, isso que o livro nem é grande, apenas é a falta de tempo mesmo... Não que isso me abale, jamais, até mesmo porque estou fazendo e aprendendo coisas das quais gosto: programar, por isso esse site está vivendo!!!
+      </p>
+      <div class="star-divider bottom-stars">★ ★ ★ ★ ★ ★ ★ ★</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
 
