@@ -1,18 +1,24 @@
+
 const items = [
   {
-    title:"A Hipótese do Amor - Ali Hazelwood",
-    image:"A Hipótese do Amor.jfif",
-    description:"Esse foi o primeiro livro da Ali Hazelwood que eu comprei e li!! Confesso que já estava querendo ler um livro dela havia meses e ver esse livro na minha estante com certeza foi gratificante. Lembro que eu surtei quando vi esse livro e, quando comecei a ler foi ainda pior. Eu finalmente pude entender o motivo das pessoas falarem que ela é uma ótima escritora! É um dos livro de enemies to lovers mais perfeito que já li! E para aqueles(as) que não gostam de livro que tem cenas hot... Não recomendo! KKKKKKKKKKK Mas é um livro perfeito, eu amo ele! SUPER RECOMENDO para quem vai ler Ali Hazelwood pela primeira vez, assim como eu.\n\nO livro conta a história de Olive Smith, uma estudante de doutorado que não acredita muito no amor. Para convencer sua melhor amiga de que está seguindo em frente, Olive acaba beijando Adam Carlsen, um professor conhecido por ser sério, arrogante e bastante temido na universidade. Os dois começam um relacionamento de mentira, mas, como acontece nos melhores romances, os sentimentos começam a ficar reais."
+    title: "A Hipótese do Amor - Ali Hazelwood",
+    image: "A Hipótese do Amor.jfif",
+    description: "Esse foi o primeiro livro da Ali Hazelwood que eu comprei e li!! Confesso que já estava querendo ler um livro dela havia meses e ver esse livro na minha estante com certeza foi gratificante. Lembro que eu surtei quando vi esse livro e, quando comecei a ler foi ainda pior. Eu finalmente pude entender o motivo das pessoas falarem que ela é uma ótima escritora! É um dos livro de enemies to lovers mais perfeito que já li! E para aqueles(as) que não gostam de livro que tem cenas hot... Não recomendo! KKKKKKKKKKK Mas é um livro perfeito, eu amo ele! SUPER RECOMENDO para quem vai ler Ali Hazelwood pela primeira vez, assim como eu.\n\nO livro conta a história de Olive Smith, uma estudante de doutorado que não acredita muito no amor. Para convencer sua melhor amiga de que está seguindo em frente, Olive acaba beijando Adam Carlsen, um professor conhecido por ser sério, arrogante e bastante temido na universidade. Os dois começam um relacionamento de mentira, mas, como acontece nos melhores romances, os sentimentos começam a ficar reais."
   },
   {
-    title:"Uma Princesa em Tóquio - Emiko Jean",
-    image:"aprincessintoquio.jfif",
-    description:"Confesso que esse eu me identifico levemente... Caso você não tenha lido, um pouco mais pra baixo mostra um pouco sobre mim e eu sou descendente de japonês, nasci lá, mas moro no Brasil desde os 2, fazendo com que eu não saiba nada de japonês e enfim. Eu tinha pego o livro mais pela capa e título na época sem saber que eu iria gostar tanto dele e não foi só por me identificar mas porque o livro em si é ma-ra-vi-lho-so. É um romance perfeito, eu simplesmente não tenho palavras para esse livro. Mas eu recomendo demais, tanto que um amigo meu já leu ele comigo uma vez e amou. É até impressionante porque eu marco e escrevo nos meus livros e o tanto que eu marquei esse, é brincadeira, viu, porque pouco não foi KKKKKKKKKKK"
+    title: "Uma Princesa em Tóquio - Emiko Jean",
+    image: "aprincessintoquio.jfif",
+    description: "Confesso que esse eu me identifico levemente... Caso você não tenha lido, um pouco mais pra baixo mostra um pouco sobre mim e eu sou descendente de japonês, nasci lá, mas moro no Brasil desde os 2, fazendo com que eu não saiba nada de japonês e enfim. Eu tinha pego o livro mais pela capa e título na época sem saber que eu iria gostar tanto dele e não foi só por me identificar mas porque o livro em si é ma-ra-vi-lho-so. É um romance perfeito, eu simplesmente não tenho palavras para esse livro. Mas eu recomendo demais, tanto que um amigo meu já leu ele comigo uma vez e amou. É até impressionante porque eu marco e escrevo nos meus livros e o tanto que eu marquei esse, é brincadeira, viu, porque pouco não foi KKKKKKKKKKK"
   },
-  ...Array.from({length:10}, () => ({
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
+  {
+    title: "Era Uma Vez Um Coração Partido - Stephanie Garber",
+    image: "era uma vez um coração partido.jfif",
+    description: `Fiquei com muita vontade de ler esse porque estava bem no hype na época, lembro que o primeiro eu que comprei e depois os outros 2 (é uma trilogia) eu recebi de presente de aniversário da minha tia... Eu achei essa trilogia simplesmente perfeita, nunca imaginei que leria um livro desse nível, eu me arrepiava, chorava, ficava chocada fazendo caras e bocas no meio da rua (todos deviam me achar doida KKKKK) e por aí foi. Foi um livro que eu simplesmente AMEI e super recomendo. Vale o hype! KKKKKKKKKKKKKK \n\n A protagonista é Evangeline Raposa, uma garota que acredita profundamente no amor verdadeiro e nos finais felizes. Quando descobre que o homem que ama vai se casar com outra pessoa, ela fica desesperada e faz um acordo com Jacks, o misterioso Príncipe de Copas. O preço? Três beijos, no momento e no lugar que ele escolher. Só que Jacks não é exatamente um príncipe encantado... Ele é perigoso, misterioso e tem seus próprios planos.`
+  },
+  ...Array.from({ length: 10 }, () => ({
+    title: "seu texto aqui",
+    image: "",
+    description: "Escreva aqui o conteúdo exclusivo desta imagem."
   }))
 ];
 
@@ -60,7 +66,7 @@ function toggleMenu() {
   menuToggle.textContent = fechado ? "☰" : "×";
 
   if (!fechado) {
-    searchInput.focus({preventScroll:true});
+    searchInput.focus({ preventScroll: true });
   }
 }
 
@@ -87,12 +93,13 @@ function restoreDetailPanel() {
   site.insertBefore(detailPanel, bottomPanel);
 }
 
-// LIMPAR POSIÇÕES
+// LIMPAR POSIÇÕES E ESTADO ABERTO
 
 function resetGallery() {
   gallery.querySelectorAll(".image-card").forEach(card => {
     card.style.gridRow = "";
     card.style.gridColumn = "";
+    card.classList.remove("is-open");
   });
 
   detailPanel.style.gridRow = "";
@@ -233,7 +240,6 @@ function renderGallery(query = "") {
   let count = 0;
 
   items.forEach((item, index) => {
-
     if (!item.title.toLocaleLowerCase("pt-BR").includes(term)) {
       return;
     }
@@ -282,7 +288,6 @@ function renderGallery(query = "") {
 // PESQUISA GOOGLE BOOKS
 
 async function searchBooks(query) {
-
   if (!query.trim()) {
     searchResultsPanel.hidden = true;
     return;
@@ -300,12 +305,11 @@ async function searchBooks(query) {
   searchController = new AbortController();
 
   try {
-
-    const url =
-      `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=12&langRestrict=pt`;
+    const baseUrl = "googleapis.com";
+    const url = baseUrl + encodeURIComponent(query) + "&maxResults=12&langRestrict=pt";
 
     const response = await fetch(url, {
-      signal:searchController.signal
+      signal: searchController.signal
     });
 
     if (!response.ok) {
@@ -319,38 +323,34 @@ async function searchBooks(query) {
     if (!data.items || data.items.length === 0) {
       apiMessage.textContent =
         "Nenhum livro encontrado. Tente outra pesquisa ♡";
+
       return;
     }
 
     apiMessage.textContent = "";
 
     data.items.forEach(book => {
-
       const info = book.volumeInfo;
 
       const card = document.createElement("button");
-
       card.className = "book-result";
       card.type = "button";
 
       const cover = document.createElement("img");
-
       const imageUrl = info.imageLinks?.thumbnail;
 
       if (imageUrl) {
         cover.src = imageUrl.replace("http:", "https:");
-        cover.alt = `Capa de ${info.title || "livro"}`;
+        cover.alt = "Capa de " + (info.title || "livro");
       } else {
         cover.alt = "Capa não disponível";
         cover.style.display = "none";
       }
 
       const title = document.createElement("strong");
-
       title.textContent = info.title || "Sem título";
 
       const author = document.createElement("small");
-
       author.textContent = info.authors
         ? info.authors.join(", ")
         : "Autor desconhecido";
@@ -365,7 +365,6 @@ async function searchBooks(query) {
     });
 
   } catch (error) {
-
     if (error.name === "AbortError") return;
 
     apiMessage.textContent =
@@ -376,15 +375,19 @@ async function searchBooks(query) {
 // ABRIR LIVRO DA COLEÇÃO
 
 function openDetails(index, card) {
-
   const item = items[index];
+
+  gallery.querySelectorAll(".image-card").forEach(c => {
+    c.classList.remove("is-open");
+  });
+
+  card.classList.add("is-open");
 
   lastCard = card;
 
   const separator = item.title.lastIndexOf(" - ");
 
   if (separator !== -1) {
-
     detailTitle.textContent =
       item.title.substring(0, separator);
 
@@ -392,7 +395,6 @@ function openDetails(index, card) {
       "Por " + item.title.substring(separator + 3);
 
   } else {
-
     detailTitle.textContent = item.title;
 
     detailAuthor.textContent = item.author
@@ -406,6 +408,7 @@ function openDetails(index, card) {
 
   detailImage.removeAttribute("src");
   detailImage.classList.remove("visible");
+
   detailPlaceholder.hidden = true;
 
   arrangeGallery(card);
@@ -416,7 +419,6 @@ function openDetails(index, card) {
 // ABRIR LIVRO DA PESQUISA
 
 function openExternalBook(info) {
-
   lastCard = null;
 
   restoreDetailPanel();
@@ -442,7 +444,6 @@ function openExternalBook(info) {
   const imageUrl = info.imageLinks?.thumbnail;
 
   if (imageUrl) {
-
     detailImage.src = imageUrl.replace("http:", "https:");
     detailImage.alt = info.title || "Capa do livro";
 
@@ -450,9 +451,9 @@ function openExternalBook(info) {
     detailPlaceholder.hidden = true;
 
   } else {
-
     detailImage.removeAttribute("src");
     detailImage.classList.remove("visible");
+
     detailPlaceholder.hidden = false;
   }
 
@@ -464,14 +465,13 @@ function openExternalBook(info) {
 // FECHAR DETALHES
 
 function hideDetails() {
-
   detailPanel.hidden = true;
 
   restoreDetailPanel();
   resetGallery();
 
   if (lastCard && lastCard.isConnected) {
-    lastCard.focus({preventScroll:true});
+    lastCard.focus({ preventScroll: true });
   }
 
   lastCard = null;
@@ -480,7 +480,6 @@ function hideDetails() {
 // PESQUISA COM ESPERA DE 600MS
 
 searchInput.addEventListener("input", event => {
-
   const query = event.target.value;
 
   renderGallery(query);
@@ -488,7 +487,6 @@ searchInput.addEventListener("input", event => {
   clearTimeout(searchTimeout);
 
   if (!query.trim()) {
-
     if (searchController) {
       searchController.abort();
     }
@@ -512,7 +510,6 @@ closeDetail.addEventListener("click", hideDetails);
 // REORGANIZAR AO REDIMENSIONAR
 
 window.addEventListener("resize", () => {
-
   if (lastCard && lastCard.isConnected && !detailPanel.hidden) {
     arrangeGallery(lastCard);
   }
@@ -521,7 +518,6 @@ window.addEventListener("resize", () => {
 // ALTURA DO BLOCO AZUL
 
 function matchBluePanelToGallery() {
-
   if (window.matchMedia("(max-width:760px)").matches) {
     return;
   }
@@ -546,12 +542,12 @@ function matchBluePanelToGallery() {
 // INICIALIZAÇÃO
 
 renderGallery();
+
 matchBluePanelToGallery();
 
 window.addEventListener("resize", matchBluePanelToGallery);
 
 if ("ResizeObserver" in window) {
-
   new ResizeObserver(matchBluePanelToGallery).observe(
     document.getElementById("galleryPanel")
   );
