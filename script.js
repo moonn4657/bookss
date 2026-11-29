@@ -2,67 +2,21 @@ const items = [
   {
     title:"A Hipótese do Amor - Ali Hazelwood",
     image:"A Hipótese do Amor.jfif",
-    description:"Esse foi o primeiro livro da Ali Hazelwood que eu comprei e li!! Confesso que já estava querendo ler um livro dela havia meses e ver esse livro na minha estante com certeza foi gratificante. Lembro que eu surtei quando vi esse livro e, quando comecei a ler foi ainda pior. Eu finalmente pude entender o motivo das pessoas falarem que ela é uma ótima escritora! É um dos livro de enemies to lovers mais perfeito que já li! E para aqueles(as) que não gostam de livro que tem cenas hot... Não recomendo! KKKKKKKKKKK Mas é um livro perfeito, eu amo ele! SUPER RECOMENDO para quem vai ler Ali Hazelwood pela primeira vez, assim como eu. \n\n O livro conta a história de Olive Smith, uma estudante de doutorado que não acredita muito no amor. Para convencer sua melhor amiga de que está seguindo em frente, Olive acaba beijando Adam Carlsen, um professor conhecido por ser sério, arrogante e bastante temido na universidade. Os dois começam um relacionamento de mentira, mas, como acontece nos melhores romances, os sentimentos começam a ficar reais."
-    
+    description:"Esse foi o primeiro livro da Ali Hazelwood que eu comprei e li!! Confesso que já estava querendo ler um livro dela havia meses e ver esse livro na minha estante com certeza foi gratificante. Lembro que eu surtei quando vi esse livro e, quando comecei a ler foi ainda pior. Eu finalmente pude entender o motivo das pessoas falarem que ela é uma ótima escritora! É um dos livro de enemies to lovers mais perfeito que já li! E para aqueles(as) que não gostam de livro que tem cenas hot... Não recomendo! KKKKKKKKKKK Mas é um livro perfeito, eu amo ele! SUPER RECOMENDO para quem vai ler Ali Hazelwood pela primeira vez, assim como eu.\n\nO livro conta a história de Olive Smith, uma estudante de doutorado que não acredita muito no amor. Para convencer sua melhor amiga de que está seguindo em frente, Olive acaba beijando Adam Carlsen, um professor conhecido por ser sério, arrogante e bastante temido na universidade. Os dois começam um relacionamento de mentira, mas, como acontece nos melhores romances, os sentimentos começam a ficar reais."
   },
   {
     title:"Uma Princesa em Tóquio - Emiko Jean",
     image:"aprincessintoquio.jfif",
-    description:"Confesso que esse eu me identifico levemente... Caso você não tenha lido, um pouco mais pra baixo mostra um pouco sobre mim e eu sou descendente de japonês, nasci lá, mas moro no Brasil desde os 2, fazendo com que eu não saiba nada de japonês e enfim. Eu tinha pego o livro mais pela capa e título na época sem saber que eu iria gostar tanto dele e não foi só por me identificar mas porque o livro em si é ma-ra-vi-lho-so. É um romance perfeito, eu simplesmente não tenho palavras para esse livro. Mas eu recomendo demais, tanto que um amigo meu já leu ele comigo uma vez e amou. É até impressionante porque eu marco e escrevo nos meus livros e o tanto que eu marquei esse, é brincadeira, viu, porque pouco não foi KKKKKKKKKK"
+    description:"Confesso que esse eu me identifico levemente... Caso você não tenha lido, um pouco mais pra baixo mostra um pouco sobre mim e eu sou descendente de japonês, nasci lá, mas moro no Brasil desde os 2, fazendo com que eu não saiba nada de japonês e enfim. Eu tinha pego o livro mais pela capa e título na época sem saber que eu iria gostar tanto dele e não foi só por me identificar mas porque o livro em si é ma-ra-vi-lho-so. É um romance perfeito, eu simplesmente não tenho palavras para esse livro. Mas eu recomendo demais, tanto que um amigo meu já leu ele comigo uma vez e amou. É até impressionante porque eu marco e escrevo nos meus livros e o tanto que eu marquei esse, é brincadeira, viu, porque pouco não foi KKKKKKKKKKK"
   },
-  {
+  ...Array.from({length:10}, () => ({
     title:"seu texto aqui",
     image:"",
     description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  },
-  {
-    title:"seu texto aqui",
-    image:"",
-    description:"Escreva aqui o conteúdo exclusivo desta imagem."
-  }
+  }))
 ];
 
-// ELEMENTOS DO SITE
+// ELEMENTOS
 
 const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("searchInput");
@@ -74,33 +28,225 @@ const apiMessage = document.getElementById("apiMessage");
 
 const detailPanel = document.getElementById("detailPanel");
 const detailTitle = document.getElementById("detailTitle");
+const detailAuthor = document.getElementById("detailAuthor");
 const detailImage = document.getElementById("detailImage");
 const detailPlaceholder = document.getElementById("detailPlaceholder");
 const detailDescription = document.getElementById("detailDescription");
 const closeDetail = document.getElementById("closeDetail");
 
+const topLayout = document.getElementById("topLayout");
+const menuToggle = document.getElementById("menuToggle");
+const rightColumn = document.querySelector(".right-column");
+
+const site = document.querySelector(".site");
+const bottomPanel = document.querySelector(".bottom-panel");
+
 let lastCard = null;
 let searchTimeout;
 let searchController = null;
 
+// MENU FECHADO POR PADRÃO
+
+function toggleMenu() {
+  const fechado = topLayout.classList.toggle("menu-closed");
+
+  menuToggle.setAttribute("aria-expanded", !fechado);
+
+  menuToggle.setAttribute(
+    "aria-label",
+    fechado ? "Abrir menu" : "Fechar menu"
+  );
+
+  menuToggle.textContent = fechado ? "☰" : "×";
+
+  if (!fechado) {
+    searchInput.focus({preventScroll:true});
+  }
+}
+
+menuToggle.addEventListener("click", toggleMenu);
+
+// FECHAR MENU COM ESC
+
+document.addEventListener("keydown", event => {
+  if (
+    event.key === "Escape" &&
+    !topLayout.classList.contains("menu-closed")
+  ) {
+    toggleMenu();
+  }
+});
+
+// RESTAURAR PAINEL
+
+function restoreDetailPanel() {
+  detailPanel.hidden = true;
+
+  detailPanel.classList.remove("external-detail");
+
+  site.insertBefore(detailPanel, bottomPanel);
+}
+
+// LIMPAR POSIÇÕES
+
+function resetGallery() {
+  gallery.querySelectorAll(".image-card").forEach(card => {
+    card.style.gridRow = "";
+    card.style.gridColumn = "";
+  });
+
+  detailPanel.style.gridRow = "";
+  detailPanel.style.gridColumn = "";
+}
+
+// ORGANIZAR A GALERIA
+
+function arrangeGallery(selectedCard) {
+  const cards = [...gallery.querySelectorAll(".image-card")];
+
+  const mobile = window.matchMedia("(max-width:760px)").matches;
+  const columns = mobile ? 2 : 4;
+
+  const selectedPosition = Number(selectedCard.dataset.position);
+
+  const selectedRow = Math.floor(selectedPosition / columns) + 1;
+  const selectedColumn = (selectedPosition % columns) + 1;
+
+  const rowStart = Math.floor(selectedPosition / columns) * columns;
+  const rowEnd = Math.min(rowStart + columns, cards.length);
+
+  // LIVROS ANTERIORES À LINHA SELECIONADA
+
+  for (let i = 0; i < rowStart; i++) {
+    cards[i].style.gridRow = Math.floor(i / columns) + 1;
+    cards[i].style.gridColumn = (i % columns) + 1;
+  }
+
+  // POSICIONAMENTO NO CELULAR
+
+  if (mobile) {
+    selectedCard.style.gridRow = selectedRow;
+    selectedCard.style.gridColumn = selectedColumn;
+
+    detailPanel.style.gridRow = selectedRow + 1;
+    detailPanel.style.gridColumn = "1 / -1";
+
+    let nextRow = selectedRow + 2;
+    let nextColumn = 1;
+
+    cards.forEach(card => {
+      if (card.dataset.position < rowStart) return;
+      if (card === selectedCard) return;
+
+      card.style.gridRow = nextRow;
+      card.style.gridColumn = nextColumn;
+
+      nextColumn++;
+
+      if (nextColumn > columns) {
+        nextColumn = 1;
+        nextRow++;
+      }
+    });
+
+    gallery.appendChild(detailPanel);
+    return;
+  }
+
+  // CALCULAR O LADO COM MAIS ESPAÇO
+
+  const leftSpace = selectedColumn - 1;
+  const rightSpace = columns - selectedColumn;
+
+  let movedCards = [];
+
+  if (rightSpace >= leftSpace && rightSpace > 0) {
+
+    // TEXTO À DIREITA
+
+    selectedCard.style.gridRow = selectedRow;
+    selectedCard.style.gridColumn = selectedColumn;
+
+    detailPanel.style.gridRow = selectedRow;
+    detailPanel.style.gridColumn =
+      `${selectedColumn + 1} / span ${rightSpace}`;
+
+    // LIVROS À DIREITA DESCEM
+
+    for (let i = selectedPosition + 1; i < rowEnd; i++) {
+      movedCards.push(cards[i]);
+    }
+
+  } else {
+
+    // TEXTO À ESQUERDA
+
+    detailPanel.style.gridRow = selectedRow;
+    detailPanel.style.gridColumn =
+      `1 / span ${leftSpace}`;
+
+    selectedCard.style.gridRow = selectedRow;
+    selectedCard.style.gridColumn = selectedColumn;
+
+    // LIVROS À ESQUERDA DESCEM
+
+    for (let i = rowStart; i < selectedPosition; i++) {
+      movedCards.push(cards[i]);
+    }
+  }
+
+  // ORGANIZAR OS LIVROS QUE DESCERAM
+
+  for (let i = rowEnd; i < cards.length; i++) {
+    movedCards.push(cards[i]);
+  }
+
+  let nextRow = selectedRow + 1;
+  let nextColumn = 1;
+
+  movedCards.forEach(card => {
+    card.style.gridRow = nextRow;
+    card.style.gridColumn = nextColumn;
+
+    nextColumn++;
+
+    if (nextColumn > columns) {
+      nextColumn = 1;
+      nextRow++;
+    }
+  });
+
+  gallery.appendChild(detailPanel);
+}
+
 // MINHA COLEÇÃO
 
 function renderGallery(query = "") {
+  restoreDetailPanel();
+  resetGallery();
+
+  lastCard = null;
   gallery.innerHTML = "";
 
   const term = query.trim().toLocaleLowerCase("pt-BR");
+
   let count = 0;
 
   items.forEach((item, index) => {
+
     if (!item.title.toLocaleLowerCase("pt-BR").includes(term)) {
       return;
     }
 
+    const position = count;
     count++;
 
     const card = document.createElement("button");
+
     card.type = "button";
     card.className = "image-card";
+    card.dataset.position = position;
+
     card.setAttribute("aria-label", `Abrir ${item.title}`);
 
     const frame = document.createElement("span");
@@ -108,6 +254,7 @@ function renderGallery(query = "") {
 
     if (item.image.trim()) {
       const img = document.createElement("img");
+
       img.src = item.image;
       img.alt = item.title;
 
@@ -116,6 +263,7 @@ function renderGallery(query = "") {
     }
 
     const caption = document.createElement("span");
+
     caption.className = "caption";
     caption.textContent = item.title;
 
@@ -131,15 +279,17 @@ function renderGallery(query = "") {
   emptyMessage.style.display = count ? "none" : "block";
 }
 
-// PESQUISA EXTERNA: GOOGLE BOOKS API
+// PESQUISA GOOGLE BOOKS
 
 async function searchBooks(query) {
+
   if (!query.trim()) {
     searchResultsPanel.hidden = true;
     return;
   }
 
   searchResultsPanel.hidden = false;
+
   bookResults.innerHTML = "";
   apiMessage.textContent = "Procurando livros... ♡";
 
@@ -150,11 +300,12 @@ async function searchBooks(query) {
   searchController = new AbortController();
 
   try {
+
     const url =
       `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=12&langRestrict=pt`;
 
     const response = await fetch(url, {
-      signal: searchController.signal
+      signal:searchController.signal
     });
 
     if (!response.ok) {
@@ -174,9 +325,11 @@ async function searchBooks(query) {
     apiMessage.textContent = "";
 
     data.items.forEach(book => {
+
       const info = book.volumeInfo;
 
       const card = document.createElement("button");
+
       card.className = "book-result";
       card.type = "button";
 
@@ -193,6 +346,7 @@ async function searchBooks(query) {
       }
 
       const title = document.createElement("strong");
+
       title.textContent = info.title || "Sem título";
 
       const author = document.createElement("small");
@@ -211,6 +365,7 @@ async function searchBooks(query) {
     });
 
   } catch (error) {
+
     if (error.name === "AbortError") return;
 
     apiMessage.textContent =
@@ -218,16 +373,62 @@ async function searchBooks(query) {
   }
 }
 
-// ABRIR LIVRO ENCONTRADO
+// ABRIR LIVRO DA COLEÇÃO
+
+function openDetails(index, card) {
+
+  const item = items[index];
+
+  lastCard = card;
+
+  const separator = item.title.lastIndexOf(" - ");
+
+  if (separator !== -1) {
+
+    detailTitle.textContent =
+      item.title.substring(0, separator);
+
+    detailAuthor.textContent =
+      "Por " + item.title.substring(separator + 3);
+
+  } else {
+
+    detailTitle.textContent = item.title;
+
+    detailAuthor.textContent = item.author
+      ? "Por " + item.author
+      : "";
+  }
+
+  detailDescription.textContent = item.description;
+
+  detailPanel.classList.remove("external-detail");
+
+  detailImage.removeAttribute("src");
+  detailImage.classList.remove("visible");
+  detailPlaceholder.hidden = true;
+
+  arrangeGallery(card);
+
+  detailPanel.hidden = false;
+}
+
+// ABRIR LIVRO DA PESQUISA
 
 function openExternalBook(info) {
+
   lastCard = null;
+
+  restoreDetailPanel();
+  resetGallery();
+
+  detailPanel.classList.add("external-detail");
 
   detailTitle.textContent = info.title || "Sem título";
 
-  const author = info.authors
-    ? "Autor(es): " + info.authors.join(", ") + "\n\n"
-    : "";
+  detailAuthor.textContent = info.authors
+    ? "Por " + info.authors.join(", ")
+    : "Autor desconhecido";
 
   const description = info.description ||
     "Sinopse não disponível.";
@@ -236,45 +437,26 @@ function openExternalBook(info) {
     ? "\n\nPublicado em: " + info.publishedDate
     : "";
 
-  detailDescription.textContent =
-    author + description + published;
+  detailDescription.textContent = description + published;
 
   const imageUrl = info.imageLinks?.thumbnail;
 
   if (imageUrl) {
+
     detailImage.src = imageUrl.replace("http:", "https:");
     detailImage.alt = info.title || "Capa do livro";
+
     detailImage.classList.add("visible");
     detailPlaceholder.hidden = true;
+
   } else {
+
     detailImage.removeAttribute("src");
     detailImage.classList.remove("visible");
     detailPlaceholder.hidden = false;
   }
 
-  detailPanel.hidden = false;
-}
-
-// ABRIR LIVRO DA SUA COLEÇÃO
-
-function openDetails(index, card) {
-  const item = items[index];
-
-  lastCard = card;
-
-  detailTitle.textContent = item.title;
-  detailDescription.textContent = item.description;
-
-  if (item.image.trim()) {
-    detailImage.src = item.image;
-    detailImage.alt = item.title;
-    detailImage.classList.add("visible");
-    detailPlaceholder.hidden = true;
-  } else {
-    detailImage.removeAttribute("src");
-    detailImage.classList.remove("visible");
-    detailPlaceholder.hidden = false;
-  }
+  rightColumn.appendChild(detailPanel);
 
   detailPanel.hidden = false;
 }
@@ -282,16 +464,23 @@ function openDetails(index, card) {
 // FECHAR DETALHES
 
 function hideDetails() {
+
   detailPanel.hidden = true;
+
+  restoreDetailPanel();
+  resetGallery();
 
   if (lastCard && lastCard.isConnected) {
     lastCard.focus({preventScroll:true});
   }
+
+  lastCard = null;
 }
 
 // PESQUISA COM ESPERA DE 600MS
 
 searchInput.addEventListener("input", event => {
+
   const query = event.target.value;
 
   renderGallery(query);
@@ -299,6 +488,7 @@ searchInput.addEventListener("input", event => {
   clearTimeout(searchTimeout);
 
   if (!query.trim()) {
+
     if (searchController) {
       searchController.abort();
     }
@@ -306,6 +496,7 @@ searchInput.addEventListener("input", event => {
     searchResultsPanel.hidden = true;
     bookResults.innerHTML = "";
     apiMessage.textContent = "";
+
     return;
   }
 
@@ -314,27 +505,41 @@ searchInput.addEventListener("input", event => {
   }, 600);
 });
 
-// BOTÃO FECHAR
+// FECHAR DETALHES
 
 closeDetail.addEventListener("click", hideDetails);
 
-// AJUSTAR ALTURA DO BLOCO AZUL
+// REORGANIZAR AO REDIMENSIONAR
+
+window.addEventListener("resize", () => {
+
+  if (lastCard && lastCard.isConnected && !detailPanel.hidden) {
+    arrangeGallery(lastCard);
+  }
+});
+
+// ALTURA DO BLOCO AZUL
 
 function matchBluePanelToGallery() {
-  if (window.matchMedia("(max-width:760px)").matches) return;
 
-  const galleryHeight =
-    document.getElementById("galleryPanel").offsetHeight;
+  if (window.matchMedia("(max-width:760px)").matches) {
+    return;
+  }
 
-  const searchHeight =
-    document.querySelector(".search-box").offsetHeight;
+  if (topLayout.classList.contains("menu-closed")) {
+    return;
+  }
 
-  const sidebarGap = 14;
+  const galleryPanel = document.getElementById("galleryPanel");
+  const searchBox = document.querySelector(".search-box");
+  const sidebarSpace = document.querySelector(".sidebar-space");
 
-  const blueHeight =
-    galleryHeight - searchHeight - sidebarGap;
+  const galleryHeight = galleryPanel.offsetHeight;
+  const searchHeight = searchBox.offsetHeight;
 
-  document.querySelector(".sidebar-space").style.height =
+  const blueHeight = galleryHeight - searchHeight - 14;
+
+  sidebarSpace.style.height =
     Math.max(0, blueHeight) + "px";
 }
 
@@ -346,6 +551,7 @@ matchBluePanelToGallery();
 window.addEventListener("resize", matchBluePanelToGallery);
 
 if ("ResizeObserver" in window) {
+
   new ResizeObserver(matchBluePanelToGallery).observe(
     document.getElementById("galleryPanel")
   );
