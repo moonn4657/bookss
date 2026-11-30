@@ -55,7 +55,7 @@ const items = [
   },
   {
     title: "Amor e Sorte - Jenna Evans Welch",
-    theme: ["Romance"],
+    theme: ["Romance", "Ficção", "Comédia"],
     image: "amoresorte.jpg",
     description: "Acho que eu devo parar de ler livros apenas por achar a capa fofa, aliás, devo parar de comprar livros só pela capa; afinal: 'nunca julgue um livro pela capa', vai que depois eu acho ele ruim? Mas obviamente não foi o caso desse, uma vez que está nos meus favoritos. \n\n Em meio a brigas com o irmão mais velho, Ian, e segredos vindos à tona, Addie acaba embarcando em uma viagem de carro inesperada pelas estradas irlandesas. Ao lado do irmão e de Rowan — um irlandês que dirige um carro antigo apelidado de Trevo —, ela usa um guia turístico chamado Irlanda para corações partidos na tentativa de fazer as pazes com a família, superar o passado e talvez encontrar um novo amor.",
   },
