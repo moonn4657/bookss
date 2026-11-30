@@ -45,7 +45,7 @@ const items = [
     title: "De Volta Aos Quinze - Bruna Vieira",
     theme: ["Romance", "Comédia", "Fantasia"],
     image: "devoltaaosquinze.jpg",
-    description: "Lembro que ainda na 9º série peguei esse porque achei a capa fofa e também me chamou atenção a história em si, esperei por um segundo livro mas como na época não procurei direito, nunca achei... Mas algum dia ainda leio a continuação porque o tanto que eu quis ler a continuação naquela época por achar esse livro maravilhoso foi brincadeira, viu? KKKKKKKKKKKKKKK \n\n Anita tem 30 anos e não está satisfeita com o rumo da própria vida. Ao reencontrar seu antigo blog da adolescência, ela volta no tempo para os 15 anos com a cabeça de adulta. Tentando mudar o passado no ensino médio, ela descobre que cada escolha traz consequências inesperadas.",
+    description: "Lembro que ainda na 9º série peguei esse porque achei a capa fofa e também me chamou atenção a história em si, esperei por um segundo livro mas como na época não procurei direito, nunca achei... Mas algum dia ainda leio a continuação porque o tanto que eu quis ler a continuação naquela época por achar esse livro maravilhoso foi brincadeira, viu? KKKKKKKKKKKKKKK Detalhe: eu sempre tive preconceito com os filmes/séries da Maisa, não questione os motivos, nem eu sei, mas só sei que depois que eu vi que ela fez uma série porque essa mesma série foi inspirada nesse livro, eu surtei. Quando eu descobri que havia a série quis muito ver, mas depois de descobrir que a Maisa que participava como personagem principal só que na versão de 15 anos? Desisti na hora, mas lembro de ter lido o livro XINGANDO a Anita de burra e tals, coisa que você entenderá quando ler o livro... KKKKKKKKKKKKKKKKK \n\n Anita tem 30 anos e não está satisfeita com o rumo da própria vida. Ao reencontrar seu antigo blog da adolescência, ela volta no tempo para os 15 anos com a cabeça de adulta. Tentando mudar o passado no ensino médio, ela descobre que cada escolha traz consequências inesperadas.",
   },
   {
     title: "Jogos de Herança - Jennifer Lynn Barnes",
@@ -53,7 +53,13 @@ const items = [
     image: "jogosdeherança.jpg",
     description: "Acho que não preciso dizer muito além de: vi essa trilogia na minha escola do II Fundamental e peguei os três livros, coloquei na mochila e os tenho até hoje, né?? Isso já responde por si só!!!! \n\n A adolescente Avery Grambs herda inesperadamente a fortuna do bilionário Tobias Hawthorne, alguém que ela nunca conheceu. Para ficar com o dinheiro, precisa morar por um ano na enorme Casa Hawthorne, repleta de enigmas, códigos e passagens secretas, ao lado dos netos deserdados do magnata (Grayson, Jameson, Nash e Xander).",
   },
-  ...Array.from({ length: 3, }, () => ({
+  {
+    title: "Amor e Sorte - Jenna Evans Welch",
+    theme: ["Romance"],
+    image: "amoresorte.jpg",
+    description: "Acho que eu devo parar de ler livros apenas por achar a capa fofa, aliás, devo parar de comprar livros só pela capa; afinal: 'nunca julgue um livro pela capa', vai que depois eu acho ele ruim? Mas obviamente não foi o caso desse, uma vez que está nos meus favoritos. \n\n Em meio a brigas com o irmão mais velho, Ian, e segredos vindos à tona, Addie acaba embarcando em uma viagem de carro inesperada pelas estradas irlandesas. Ao lado do irmão e de Rowan — um irlandês que dirige um carro antigo apelidado de Trevo —, ela usa um guia turístico chamado Irlanda para corações partidos na tentativa de fazer as pazes com a família, superar o passado e talvez encontrar um novo amor.",
+  },
+  ...Array.from({ length: 2, }, () => ({
     title: "seu texto aqui",
     theme: [],
     image: "",
