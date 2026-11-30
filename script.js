@@ -47,7 +47,13 @@ const items = [
     image: "devoltaaosquinze.jpg",
     description: "Lembro que ainda na 9º série peguei esse porque achei a capa fofa e também me chamou atenção a história em si, esperei por um segundo livro mas como na época não procurei direito, nunca achei... Mas algum dia ainda leio a continuação porque o tanto que eu quis ler a continuação naquela época por achar esse livro maravilhoso foi brincadeira, viu? KKKKKKKKKKKKKKK \n\n Anita tem 30 anos e não está satisfeita com o rumo da própria vida. Ao reencontrar seu antigo blog da adolescência, ela volta no tempo para os 15 anos com a cabeça de adulta. Tentando mudar o passado no ensino médio, ela descobre que cada escolha traz consequências inesperadas.",
   },
-  ...Array.from({ length: 4, }, () => ({
+  {
+    title: "Jogos de Herança - Jennifer Lynn Barnes",
+    theme: ["Romance", "Comédia", "Mistério", "Ficção"],
+    image: "jogosdeherança.jpg",
+    description: "Acho que não preciso dizer muito além de: vi essa trilogia na minha escola do II Fundamental e peguei os três livros, coloquei na mochila e os tenho até hoje, né?? Isso já responde por si só!!!! \n\n A adolescente Avery Grambs herda inesperadamente a fortuna do bilionário Tobias Hawthorne, alguém que ela nunca conheceu. Para ficar com o dinheiro, precisa morar por um ano na enorme Casa Hawthorne, repleta de enigmas, códigos e passagens secretas, ao lado dos netos deserdados do magnata (Grayson, Jameson, Nash e Xander).",
+  },
+  ...Array.from({ length: 3, }, () => ({
     title: "seu texto aqui",
     theme: [],
     image: "",
