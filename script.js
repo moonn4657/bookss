@@ -22,7 +22,7 @@ const items = [
     title: "Fazendo Meu Filme - Paula Pimenta",
     theme: ["Romance", "Comédia", "Drama"],
     image: "fazendomeufilme.jpg",
-    description: ""
+    description: "Não tenho palavras, além de que foi o meu primeiro livro longo (com mais páginas) da minha vida (porque até então só tinha lido 'O Jardim Secreto'), o que me prendeu. Eu comprei primeiro na verdade a outra coleção da Paula Pimenta, que se chama 'Minha Vida Fora de Série', ele sim eu praticamente devorei, em menos de 24h eu já tinha lido o pirmeiro e por aí foi. Mas simplesmente foram os livros de romance brasileiro mais fofos que já li. \n\n  Apresenta Estefânia, uma jovem de 16 anos apaixonada por cinema, suas melhores amigas e sua forte amizade com Léo. Tudo muda quando ela passa em uma prova para fazer intercâmbio na Inglaterra e precisa decidir entre ficar perto de quem ama ou viver essa aventura."
   },
   ...Array.from({ length: 8, }, () => ({
     title: "seu texto aqui",
