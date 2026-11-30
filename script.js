@@ -25,12 +25,18 @@ const items = [
     description: "Não tenho palavras, além de que foi o meu primeiro livro longo (com mais páginas) da minha vida (porque até então só tinha lido 'O Jardim Secreto'), o que me prendeu. Eu comprei primeiro na verdade a outra coleção da Paula Pimenta, que se chama 'Minha Vida Fora de Série', ele sim eu praticamente devorei, em menos de 24h eu já tinha lido o pirmeiro e por aí foi. Mas simplesmente foram os livros de romance brasileiro mais fofos que já li. \n\n  Apresenta Estefânia, uma jovem de 16 anos apaixonada por cinema, suas melhores amigas e sua forte amizade com Léo. Tudo muda quando ela passa em uma prova para fazer intercâmbio na Inglaterra e precisa decidir entre ficar perto de quem ama ou viver essa aventura."
   },
   {
-    title: "O Jardim das Borboletas : Nem Toda Beleza Será Capturada - Dot Hutchinson",
+    title: "O Jardim das Borboletas . Nem Toda Beleza Será Capturada - Dot Hutchinson",
     theme: ["Suspense", "Sobrevivência", "Distopia", "Ficção"],
     image: "ojardimdasborboletas.jpg",
     description: "Foi meu primeiro livro mais 'sério', no sentido que tipo: não darei spoiler mas é sobre sequestros, estupro, assédio, abuso de menor e por aí vai. Foi o primeiro livro que eu li que aborda sobre esse tipo de tema como se lá dentro daquela realidade fosse algo 'normal', mas nem tanto. Foi um livro que impactou bastante no meu modo de pensar porque eu parei pra pensar 'quantas pessoas não são sequestradas ao dia e assediadas, estrupadas até a morte?'. É um tópico sensível mas que é algo que acontece e enfim. Me fez refletir bastante, é um livro muito bom, me prendeu de uma forma meio 'oi, então, isso aqui é parte da nossa realidade mas que a sociedade tapa os olhos para isso porque todos só olham para os prórpios umbigos'. \n\n É um suspense policial e psicológico sobre o sequestro e o cativeiro de jovens mulheres por um criminoso obsessivo conhecido como o Jardineiro.",
   },
-  ...Array.from({ length: 7, }, () => ({
+  {
+    title: "Assistente do Vilão - Hannah Nicole Maehrer",
+    theme: ["Romance", "Drama", "Comédia", "Fantasia"],
+    image: "assistentedovilão.jpg",
+    description: "Apesar de eu ter comprado ele pelo hype, até mesmo porque na época haviam milhares de pessoas falando do livro há meses e o recomendando, eu pensei 'não deve valer o hype', por favor, não faça o mesmo que eu. LEIA ELE!! Eu lembro até hoje que comprei essa lindeza na Bienal, olhei pra ele e lembrei dos milhares de vídeos que viviam aparecendo pra mim falando sobre e pensei 'por que não? Nem está caro mesmo' e comprei. Não me arrependo em nenhum moento, na verdade, eu teria me arrependido se não tivesse feito isso. \n\n ",
+  },
+  ...Array.from({ length: 6, }, () => ({
     title: "seu texto aqui",
     theme: [],
     image: "",
