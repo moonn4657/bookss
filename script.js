@@ -51,7 +51,7 @@ const items = [
     title: "Jogos de Herança - Jennifer Lynn Barnes",
     theme: ["Romance", "Comédia", "Mistério", "Ficção"],
     image: "jogosdeherança.jpg",
-    description: "Acho que não preciso dizer muito além de: vi essa trilogia na minha escola do II Fundamental e peguei os três livros, coloquei na mochila e os tenho até hoje, né?? Isso já responde por si só!!!! \n\n A adolescente Avery Grambs herda inesperadamente a fortuna do bilionário Tobias Hawthorne, alguém que ela nunca conheceu. Para ficar com o dinheiro, precisa morar por um ano na enorme Casa Hawthorne, repleta de enigmas, códigos e passagens secretas, ao lado dos netos deserdados do magnata (Grayson, Jameson, Nash e Xander).",
+    description: "Acho que não preciso dizer muito além de: vi essa trilogia na minha escola do II Fundamental e peguei os três livros, coloquei na mochila e os tenho até hoje, né?? Isso já responde por si só!!!! Mas de verdade, o início desse pirmeiro livro tinha me deixado confusa de primeira, tanto que tive que ler diversas vezes o primeiro capítulo para então entender realmente e conseguir ler os outros capítulos... Masss, deu tudo certo, amei o livro e entendi tudo. \n\n A adolescente Avery Grambs herda inesperadamente a fortuna do bilionário Tobias Hawthorne, alguém que ela nunca conheceu. Para ficar com o dinheiro, precisa morar por um ano na enorme Casa Hawthorne, repleta de enigmas, códigos e passagens secretas, ao lado dos netos deserdados do magnata (Grayson, Jameson, Nash e Xander).",
   },
   {
     title: "Amor e Sorte - Jenna Evans Welch",
