@@ -41,7 +41,13 @@ const items = [
     image: "pinklemonade.jpg",
     description: "Melhor. Livro. Lésbico. Da. Vida. Comprei ele (mas infelizmente o e-book, não físico) porque eu vi a capa e achei bonita, depois eu fui lendo e só então, no 6º capítulo fui ler sobre o que se tratava do livro, o que me deixou mais ansiosa e fiquei com ainda mais vontade de ler. Mas cofesso que foi uma brincadeira nada legal, eu tinha começado a ler o e-book por outro dispositivo (que não era meu), ams me afastei da pessoa e só meses depois fui comprar meu dispositivo para ler e então esperei mais alguns meses para assinar ele e finalmente conseguir ler o Pink Lemonade! Mas valeu a pena a espera. \n\n  Cinco garotas formam uma banda de sucesso. A roqueira punk PJ e a pianista clássica Jenna se apaixonam, mas o sucesso vem acompanhado de caos e de um rompimento precoce. Anos depois, durante um retorno/hiato da banda, elas precisam conviver novamente e lidar com segredos, o passado não resolvido e a química entre elas.",
   },
-  ...Array.from({ length: 5, }, () => ({
+  {
+    title: "De Volta Aos Quinze - Bruna Vieira",
+    theme: ["Romance", "Comédia", "Fantasia"],
+    image: "devoltaaosquinze.jpg",
+    description: "Lembro que ainda na 9º série peguei esse porque achei a capa fofa e também me chamou atenção a história em si, esperei por um segundo livro mas como na época não procurei direito, nunca achei... Mas algum dia ainda leio a continuação porque o tanto que eu quis ler a continuação naquela época por achar esse livro maravilhoso foi brincadeira, viu? KKKKKKKKKKKKKKK \n\n Anita tem 30 anos e não está satisfeita com o rumo da própria vida. Ao reencontrar seu antigo blog da adolescência, ela volta no tempo para os 15 anos com a cabeça de adulta. Tentando mudar o passado no ensino médio, ela descobre que cada escolha traz consequências inesperadas.",
+  },
+  ...Array.from({ length: 4, }, () => ({
     title: "seu texto aqui",
     theme: [],
     image: "",
